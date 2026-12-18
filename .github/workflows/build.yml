@@ -37,15 +37,15 @@ jobs:
       - name: Extract project
         run: |
           unzip -q SnapMateAI_GitHub_Build.zip -d source
-          test -d source/SnapMateAI
+          test -f source/settings.gradle.kts
 
       - name: Build APK
         run: |
-          cd source/SnapMateAI
+          cd source
           gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SnapMateAI-debug-apk
-          path: source/SnapMateAI/app/build/outputs/apk/debug/app-debug.apk
+          path: source/app/build/outputs/apk/debug/app-debug.apk
